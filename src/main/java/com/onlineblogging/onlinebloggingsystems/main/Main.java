@@ -1,36 +1,27 @@
 package com.onlineblogging.onlinebloggingsystems.main;
 
-import com.onlineblogging.onlinebloggingsystems.dao.DraftDAO;
-import com.onlineblogging.onlinebloggingsystems.dao.PostDAO;
-
-import java.util.Arrays;
-
+import com.onlineblogging.onlinebloggingsystems.dao.ReportDAO;
 public class Main {
     public static void main(String[] args) {
+ReportDAO reportDAO = new ReportDAO();
 
-        PostDAO postDAO = new PostDAO();
-        DraftDAO draftDAO = new DraftDAO();
+// Replace with real postId from MongoDB
+String postId = "69cce481d130461aa942e441";
 
-        draftDAO.createDraft(
-                "Kaarunya",
-                "Draft on MongoDB Indexing",
-                "This is my draft content.",
-                "A draft about indexing.",
-                Arrays.asList("mongodb", "indexing"),
-                "Database",
-                "https://example.com/draft-cover.jpg"
-        );
+reportDAO.createReport(
+        "user999",
+        postId,
+        "SPAM",
+        "This post looks misleading or spammy."
+);
 
-        System.out.println("\n--- ALL DRAFTS BEFORE PUBLISH ---");
-        draftDAO.getAllDrafts();
+System.out.println("\n--- REPORTS BY POST ---");
+reportDAO.getReportsByPost(postId);
 
-        // Replace with a real draft id from MongoDB output
-        // draftDAO.publishDraftToPost("PUT_REAL_DRAFT_ID_HERE");
+System.out.println("\n--- PENDING REPORTS ---");
+reportDAO.getPendingReports();
 
-        System.out.println("\n--- ALL POSTS AFTER PUBLISH ---");
-        postDAO.getAllPosts();
-
-        System.out.println("\n--- ALL DRAFTS AFTER PUBLISH ---");
-        draftDAO.getAllDrafts();
+// Replace with real report id from MongoDB output
+// reportDAO.updateReportStatus("PUT_REAL_REPORT_ID_HERE", "REVIEWED", "admin001");
     }
 }
