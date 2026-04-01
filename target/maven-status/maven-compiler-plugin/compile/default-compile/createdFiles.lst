@@ -1,6 +1,11 @@
 com/onlineblogging/onlinebloggingsystems/MongoTest.class
+com/onlineblogging/onlinebloggingsystems/dao/LikeDAO.class
 com/onlineblogging/onlinebloggingsystems/db/MongoConnection.class
-com/onlineblogging/onlinebloggingsystems/dao/DraftDAO.class
+com/onlineblogging/onlinebloggingsystems/dao/ReportDAO.class
+com/onlineblogging/onlinebloggingsystems/dao/TagDAO.class
+com/onlineblogging/onlinebloggingsystems/dao/NotificationDAO.class
 com/onlineblogging/onlinebloggingsystems/dao/PostDAO.class
+com/onlineblogging/onlinebloggingsystems/dao/BookmarkDAO.class
 com/onlineblogging/onlinebloggingsystems/main/Main.class
+com/onlineblogging/onlinebloggingsystems/dao/DraftDAO.class
 com/onlineblogging/onlinebloggingsystems/OnlineBloggingSystems.class

@@ -1,6 +1,11 @@
 /Users/sivasankari/NetBeansProjects/OnlineBloggingSystems/src/main/java/com/onlineblogging/onlinebloggingsystems/MongoTest.java
 /Users/sivasankari/NetBeansProjects/OnlineBloggingSystems/src/main/java/com/onlineblogging/onlinebloggingsystems/OnlineBloggingSystems.java
+/Users/sivasankari/NetBeansProjects/OnlineBloggingSystems/src/main/java/com/onlineblogging/onlinebloggingsystems/dao/BookmarkDAO.java
 /Users/sivasankari/NetBeansProjects/OnlineBloggingSystems/src/main/java/com/onlineblogging/onlinebloggingsystems/dao/DraftDAO.java
+/Users/sivasankari/NetBeansProjects/OnlineBloggingSystems/src/main/java/com/onlineblogging/onlinebloggingsystems/dao/LikeDAO.java
+/Users/sivasankari/NetBeansProjects/OnlineBloggingSystems/src/main/java/com/onlineblogging/onlinebloggingsystems/dao/NotificationDAO.java
 /Users/sivasankari/NetBeansProjects/OnlineBloggingSystems/src/main/java/com/onlineblogging/onlinebloggingsystems/dao/PostDAO.java
+/Users/sivasankari/NetBeansProjects/OnlineBloggingSystems/src/main/java/com/onlineblogging/onlinebloggingsystems/dao/ReportDAO.java
+/Users/sivasankari/NetBeansProjects/OnlineBloggingSystems/src/main/java/com/onlineblogging/onlinebloggingsystems/dao/TagDAO.java
 /Users/sivasankari/NetBeansProjects/OnlineBloggingSystems/src/main/java/com/onlineblogging/onlinebloggingsystems/db/MongoConnection.java
 /Users/sivasankari/NetBeansProjects/OnlineBloggingSystems/src/main/java/com/onlineblogging/onlinebloggingsystems/main/Main.java
