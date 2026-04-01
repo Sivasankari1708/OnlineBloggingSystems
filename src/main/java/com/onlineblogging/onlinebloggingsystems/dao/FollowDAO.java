@@ -7,7 +7,7 @@ import org.bson.Document;
 
 import java.util.Date;
 
-public class FollowDAO {public class FollowDAO {
+public class FollowDAO {
 
 
     private MongoCollection<Document> collection;
