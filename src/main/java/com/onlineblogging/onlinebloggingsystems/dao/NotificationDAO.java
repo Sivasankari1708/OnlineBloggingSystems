@@ -94,4 +94,12 @@ public class NotificationDAO {
             System.out.println("Error while marking notification as read.");
         }
     }
+    
+    public java.util.List<org.bson.Document> fetchNotificationsByUser(String userId) {
+    java.util.List<org.bson.Document> notifications = new java.util.ArrayList<>();
+    for (org.bson.Document doc : notificationCollection.find(eq("userId", userId)).sort(descending("createdAt"))) {
+        notifications.add(doc);
+    }
+    return notifications;
+}
 }
