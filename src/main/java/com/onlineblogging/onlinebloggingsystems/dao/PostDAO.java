@@ -173,4 +173,12 @@ public class PostDAO {
             System.out.println("Invalid post ID format.");
         }
     }
+    
+    public java.util.List<org.bson.Document> fetchAllPosts() {
+    java.util.List<org.bson.Document> posts = new java.util.ArrayList<>();
+    for (org.bson.Document doc : postCollection.find()) {
+        posts.add(doc);
+    }
+    return posts;
+}
 }
