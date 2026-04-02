@@ -7,7 +7,7 @@ import java.awt.*;
 import java.util.Arrays;
 import java.util.List;
 
-public class CreateDraftForm extends JFrame {
+public class CreateDraftForm extends JPanel {
 
     private JTextField authorField;
     private JTextField titleField;
@@ -18,55 +18,78 @@ public class CreateDraftForm extends JFrame {
     private JTextField coverImageField;
 
     public CreateDraftForm() {
-        setTitle("Create Draft");
-        setSize(650, 450);
-        setLocationRelativeTo(null);
+
+        setLayout(new BorderLayout());
+        setBackground(new Color(250,250,252));
+
+        JLabel title = new JLabel("Create Draft", SwingConstants.CENTER);
+        title.setFont(new Font("Segoe UI", Font.BOLD, 24));
+        title.setBorder(BorderFactory.createEmptyBorder(20,10,20,10));
+
+        add(title, BorderLayout.NORTH);
 
         authorField = new JTextField();
         titleField = new JTextField();
-        contentArea = new JTextArea(5, 20);
+        contentArea = new JTextArea(5,20);
         excerptField = new JTextField();
         tagsField = new JTextField();
         categoryField = new JTextField();
         coverImageField = new JTextField();
 
-        JButton submitBtn = new JButton("Save Draft");
-        submitBtn.addActionListener(e -> createDraft());
+        JPanel form = new JPanel(new GridLayout(7,2,15,15));
+        form.setBorder(BorderFactory.createEmptyBorder(30,100,30,100));
+        form.setBackground(new Color(250,250,252));
 
-        JPanel form = new JPanel(new GridLayout(7, 2, 10, 10));
         form.add(new JLabel("Author ID:"));
         form.add(authorField);
+
         form.add(new JLabel("Title:"));
         form.add(titleField);
+
         form.add(new JLabel("Content:"));
         form.add(new JScrollPane(contentArea));
+
         form.add(new JLabel("Excerpt:"));
         form.add(excerptField);
+
         form.add(new JLabel("Tags (comma separated):"));
         form.add(tagsField);
+
         form.add(new JLabel("Category:"));
         form.add(categoryField);
+
         form.add(new JLabel("Cover Image URL:"));
         form.add(coverImageField);
 
-        JPanel wrapper = new JPanel(new BorderLayout(10, 10));
-        wrapper.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-        wrapper.add(form, BorderLayout.CENTER);
-        wrapper.add(submitBtn, BorderLayout.SOUTH);
+        add(form, BorderLayout.CENTER);
 
-        add(wrapper);
+        JButton submitBtn = new JButton("Save Draft");
+        submitBtn.setBackground(new Color(200,220,255));
+        submitBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        submitBtn.setFocusPainted(false);
+
+        submitBtn.addActionListener(e -> createDraft());
+
+        JPanel bottom = new JPanel();
+        bottom.setBackground(new Color(250,250,252));
+        bottom.add(submitBtn);
+
+        add(bottom, BorderLayout.SOUTH);
     }
 
     private void createDraft() {
         try {
+
             String authorId = authorField.getText().trim();
             String title = titleField.getText().trim();
             String content = contentArea.getText().trim();
             String excerpt = excerptField.getText().trim();
+
             List<String> tags = Arrays.stream(tagsField.getText().split(","))
                     .map(String::trim)
                     .filter(s -> !s.isEmpty())
                     .toList();
+
             String categoryName = categoryField.getText().trim();
             String coverImageURL = coverImageField.getText().trim();
 
@@ -74,9 +97,11 @@ public class CreateDraftForm extends JFrame {
             dao.createDraft(authorId, title, content, excerpt, tags, categoryName, coverImageURL);
 
             JOptionPane.showMessageDialog(this, "Draft saved successfully!");
-            dispose();
+
         } catch (Exception ex) {
+
             JOptionPane.showMessageDialog(this, "Error saving draft: " + ex.getMessage());
+
         }
     }
 }

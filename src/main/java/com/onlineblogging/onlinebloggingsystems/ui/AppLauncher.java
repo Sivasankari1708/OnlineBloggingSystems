@@ -4,6 +4,8 @@ import javax.swing.SwingUtilities;
 
 public class AppLauncher {
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new MainDashboard().setVisible(true));
+        SwingUtilities.invokeLater(() -> {PastelTheme.apply();
+        new MainDashboard().setVisible(true);
+        });
     }
 }

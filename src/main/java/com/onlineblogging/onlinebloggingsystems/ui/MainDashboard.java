@@ -5,42 +5,86 @@ import java.awt.*;
 
 public class MainDashboard extends JFrame {
 
+    private JPanel contentPanel;
+    private CardLayout cardLayout;
+
     public MainDashboard() {
+
         setTitle("Online Blogging System");
-        setSize(500, 500);
+        setSize(1100,650);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        JLabel title = new JLabel("Online Blogging System", SwingConstants.CENTER);
-        title.setFont(new Font("Arial", Font.BOLD, 22));
+        setLayout(new BorderLayout());
 
-        JButton createPostBtn = new JButton("Create Post");
-        JButton viewPostsBtn = new JButton("View Posts");
-        JButton createDraftBtn = new JButton("Create Draft");
-        JButton likeBookmarkBtn = new JButton("Like / Bookmark");
-        JButton notificationBtn = new JButton("Notifications");
-        JButton reportBtn = new JButton("Report Post");
+        getRootPane().setBackground(new Color(240,250,240)); // pastel green
 
-        createPostBtn.addActionListener(e -> new CreatePostForm().setVisible(true));
-        viewPostsBtn.addActionListener(e -> new ViewPostsForm().setVisible(true));
-        createDraftBtn.addActionListener(e -> new CreateDraftForm().setVisible(true));
-        likeBookmarkBtn.addActionListener(e -> new LikeBookmarkForm().setVisible(true));
-        notificationBtn.addActionListener(e -> new NotificationForm().setVisible(true));
-        reportBtn.addActionListener(e -> new ReportForm().setVisible(true));
+        Color sidebarColor = new Color(230,245,235);
+        Color backgroundColor = new Color(230,245,235);
 
-        JPanel buttonPanel = new JPanel(new GridLayout(6, 1, 10, 10));
-        buttonPanel.add(createPostBtn);
-        buttonPanel.add(viewPostsBtn);
-        buttonPanel.add(createDraftBtn);
-        buttonPanel.add(likeBookmarkBtn);
-        buttonPanel.add(notificationBtn);
-        buttonPanel.add(reportBtn);
+        // HEADER
+        JLabel header = new JLabel("Online Blogging System");
+        header.setFont(new Font("Segoe UI", Font.BOLD, 28));
+        header.setBorder(BorderFactory.createEmptyBorder(15,25,15,25));
 
-        JPanel mainPanel = new JPanel(new BorderLayout(15, 15));
-        mainPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-        mainPanel.add(title, BorderLayout.NORTH);
-        mainPanel.add(buttonPanel, BorderLayout.CENTER);
+        add(header, BorderLayout.NORTH);
 
-        add(mainPanel);
+        // SIDEBAR
+        JPanel sidebar = new JPanel();
+        sidebar.setBackground(sidebarColor);
+        sidebar.setPreferredSize(new Dimension(230,0));
+        sidebar.setLayout(new GridLayout(9,1,10,10));
+        sidebar.setBorder(BorderFactory.createEmptyBorder(20,15,20,15));
+
+        // CONTENT PANEL
+        cardLayout = new CardLayout();
+        contentPanel = new BackgroundPanel();
+        contentPanel.setLayout(cardLayout);
+
+
+        // ADD PANELS (Your forms must extend JPanel)
+        contentPanel.add(new UserForm(), "USER");
+        contentPanel.add(new CreatePostForm(), "POST");
+        contentPanel.add(new ViewPostsForm(), "VIEW");
+        contentPanel.add(new CreateDraftForm(), "DRAFT");
+        contentPanel.add(new CommentForm(), "COMMENT");
+        contentPanel.add(new FollowUserForm(), "FOLLOW");
+        contentPanel.add(new LikeBookmarkForm(), "LIKE");
+        contentPanel.add(new NotificationForm(), "NOTIFY");
+        contentPanel.add(new ReportForm(), "REPORT");
+
+        // SIDEBAR BUTTONS
+        sidebar.add(createSidebarButton("Create User", "USER"));
+        sidebar.add(createSidebarButton("Create Post", "POST"));
+        sidebar.add(createSidebarButton("View Posts", "VIEW"));
+        sidebar.add(createSidebarButton("Create Draft", "DRAFT"));
+        sidebar.add(createSidebarButton("Add Comment", "COMMENT"));
+        sidebar.add(createSidebarButton("Follow User", "FOLLOW"));
+        sidebar.add(createSidebarButton("Like / Bookmark", "LIKE"));
+        sidebar.add(createSidebarButton("Notifications", "NOTIFY"));
+        sidebar.add(createSidebarButton("Report Post", "REPORT"));
+
+        add(sidebar, BorderLayout.WEST);
+        add(contentPanel, BorderLayout.CENTER);
+        PastelStyler.apply(this);
+    }
+
+    private JButton createSidebarButton(String text, String card) {
+
+        JButton button = new JButton(text);
+
+        button.setFocusPainted(false);
+        button.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        // Pastel color
+        button.setBackground(new Color(230,235,250));
+        button.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(210,210,230)),
+                BorderFactory.createEmptyBorder(10,10,10,10)
+        ));
+
+        button.addActionListener(e -> cardLayout.show(contentPanel, card));
+        return button;
     }
 }

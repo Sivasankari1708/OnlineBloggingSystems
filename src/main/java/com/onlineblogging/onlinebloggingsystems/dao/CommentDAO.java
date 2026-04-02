@@ -20,20 +20,7 @@ public class CommentDAO {
     }
 
     // Add a comment or reply
-    public void addComment(String commentId,
-                           String postId,
-                           String userId,
-                           String content,
-                           String parentCommentId) {
-
-        Document comment = new Document()
-                .append("commentId", commentId)
-                .append("postId", postId)
-                .append("userId", userId)
-                .append("content", content)
-                .append("parentCommentId", parentCommentId)
-                .append("createdAt", new Date());
-
+    public void addComment(Document comment) {
         collection.insertOne(comment);
     }
 
